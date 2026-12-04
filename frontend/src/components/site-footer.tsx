@@ -17,7 +17,7 @@ export function SiteFooter() {
         <div className="flex items-center gap-2.5">
           <BrandMark className="h-6 w-6" />
           <span className="text-zinc-400">
-            JobRec — retrieval, a skill graph and a learned ranker, in one job board.
+            JobRec — find jobs that match your skills.
           </span>
         </div>
         <nav className="flex flex-wrap gap-x-5 gap-y-1">

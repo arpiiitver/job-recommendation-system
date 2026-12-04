@@ -36,29 +36,10 @@ export function AuthShell({
           <Wordmark />
         </Link>
 
-        <figure className="relative max-w-md">
-          <blockquote className="font-display text-[2.5rem] leading-[1.1] text-[#f6f5f1]">
-            “Top match” isn&apos;t a vibe. People applied to <span className="text-[#d8f45a]">52%</span> of them,
-            versus 10% of “Possible”.
-          </blockquote>
-          <figcaption className="mt-6 font-mono text-xs uppercase tracking-wider text-[#9c978b]">
-            Calibration study · held-out CareerBuilder week
-          </figcaption>
-        </figure>
-
-        <dl className="relative grid grid-cols-3 gap-6 border-t border-white/10 pt-6">
-          {[
-            ["0.762", "NDCG@10"],
-            ["0.019", "Calibration ECE"],
-            ["9,751", "Real applications"],
-          ].map(([v, l]) => (
-            <div key={l}>
-              <dt className="sr-only">{l}</dt>
-              <dd className="tabular font-mono text-2xl text-[#f6f5f1]">{v}</dd>
-              <dd className="mt-1 text-xs text-[#9c978b]">{l}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="relative max-w-md font-display text-[2.5rem] leading-[1.1] text-[#f6f5f1]">
+          Find roles that fit your skills, and see <span className="text-[#d8f45a]">exactly</span> what you&apos;d
+          need for the rest.
+        </p>
       </aside>
     </div>
   );
