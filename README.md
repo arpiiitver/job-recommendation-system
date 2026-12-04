@@ -96,15 +96,21 @@ docker compose up -d
 - **Postgres (host):** `localhost:55432` (container listens on `5432` internally)
 
 ### 4) Demo data and credentials
-On a fresh database, seed the demo accounts and the golden job corpus (idempotent; CI runs this too):
+
+**Live demo:** https://jobrec-sigma.vercel.app (the sign-in page has one-click buttons for both accounts)
+
+- **Job seeker:** `rohan.seeker@example.com` / `Password123!` (filled-in profile, ranked matches, skill gaps)
+- **Employer:** `northwind.recruiter@example.com` / `Password123!` (Northwind Labs, with two postings and an applicant)
+
+The backend sleeps after 15 minutes without traffic, so the first request can take about a minute.
+
+**Local:** on a fresh database, seed demo accounts and the golden job corpus (idempotent; CI runs this too):
 
 ```powershell
 docker compose exec backend python -m scripts.seed_demo
 ```
 
-- **Job seeker:** `aanya.seeker@example.com` / `Password123!`
-- **Employer:** `recruiter@technova.io` / `Password123!` (owns the seeded TechNova postings)
-- **Admin:** `admin.qa@jobrec.io` / `Password123!` (admin console: usage stats, reported listings, moderation)
+This creates a job seeker, an employer and an admin account; their logins are listed at the top of `backend/scripts/seed_demo.py`.
 
 ## Common Docker commands
 

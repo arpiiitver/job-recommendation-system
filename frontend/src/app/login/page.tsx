@@ -7,12 +7,11 @@ import { useAuth } from "@/lib/auth-context";
 import { ArrowRight } from "lucide-react";
 import { AuthShell, authButtonClass, authInputClass, authLabelClass } from "@/components/auth-shell";
 
-/** Accounts created by `python -m scripts.seed_demo`. */
+/** Demo accounts that exist on the deployed backend. */
 const DEMO_PASSWORD = "Password123!";
 const DEMO_ACCOUNTS = [
-  { label: "Job seeker", hint: "Rohan", email: "aanya.seeker@example.com" },
-  { label: "Employer", hint: "TechNova", email: "recruiter@technova.io" },
-  { label: "Admin", hint: "Console", email: "admin.qa@jobrec.io" },
+  { label: "Job seeker", hint: "Rohan", email: "rohan.seeker@example.com" },
+  { label: "Employer", hint: "Northwind Labs", email: "northwind.recruiter@example.com" },
 ];
 
 export default function LoginPage() {
@@ -116,7 +115,7 @@ export default function LoginPage() {
           <span className="eyebrow">Demo accounts</span>
           <span className="h-px flex-1 bg-zinc-800" />
         </div>
-        <div className="mt-4 grid grid-cols-3 gap-2">
+        <div className="mt-4 grid grid-cols-2 gap-2">
           {DEMO_ACCOUNTS.map((d) => (
             <button
               key={d.email}
