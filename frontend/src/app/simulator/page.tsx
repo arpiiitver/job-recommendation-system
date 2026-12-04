@@ -191,12 +191,12 @@ export default function SimulatorPage() {
   return (
     <div className="min-h-screen bg-zinc-950 pb-20 text-zinc-100">
       {/* Hero */}
-      <div className="relative overflow-hidden border-b border-zinc-800 bg-gradient-to-b from-teal-950/30 via-zinc-950 to-zinc-950 py-10 px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden border-b border-zinc-800 bg-zinc-950 py-10 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-bold text-teal-300 mb-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
             <Wand2 className="h-3.5 w-3.5" /> What-If Simulator
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-100">
+          <h1 className="font-display text-4xl sm:text-5xl text-zinc-100">
             Try a change before you make it
           </h1>
           <p className="mt-2 text-sm text-zinc-400 max-w-2xl">
@@ -210,7 +210,7 @@ export default function SimulatorPage() {
         <div className="space-y-5">
           <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-bold text-zinc-100 flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-zinc-100 flex items-center gap-2">
                 <Plus className="h-4 w-4 text-teal-400" /> Test Changes
               </h2>
               <button
@@ -385,7 +385,7 @@ export default function SimulatorPage() {
             <button
               onClick={handleRun}
               disabled={running}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-4 py-2.5 text-sm font-bold text-zinc-950 hover:bg-teal-400 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-md shadow-teal-500/20"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-teal-400 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-md shadow-teal-500/20"
             >
               {running ? (
                 <>
@@ -407,7 +407,7 @@ export default function SimulatorPage() {
 
           {/* Past runs */}
           <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-            <h2 className="text-sm font-bold text-zinc-100 flex items-center gap-2 mb-3">
+            <h2 className="text-sm font-semibold text-zinc-100 flex items-center gap-2 mb-3">
               <History className="h-4 w-4 text-zinc-500" /> Recent runs
             </h2>
             {history.length === 0 ? (
@@ -433,7 +433,7 @@ export default function SimulatorPage() {
                         {item.result_delta.deltas.length} candidates
                       </span>
                       <span
-                        className={`text-xs font-bold ${delta > 0 ? "text-emerald-400" : delta < 0 ? "text-rose-400" : "text-zinc-500"}`}
+                        className={`text-xs font-semibold ${delta > 0 ? "text-emerald-400" : delta < 0 ? "text-rose-400" : "text-zinc-500"}`}
                       >
                         {delta >= 0 ? "+" : ""}
                         {delta.toFixed(1)}
@@ -466,7 +466,7 @@ export default function SimulatorPage() {
             </div>
           ) : (
             <div className="space-y-6">
-              <div className="flex items-center gap-2 text-sm font-bold text-zinc-100">
+              <div className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
                 <Zap className="h-4 w-4 text-teal-400 fill-current" />
                 Simulation results
                 <span className="ml-auto text-xs font-medium text-zinc-500">

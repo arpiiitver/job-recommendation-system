@@ -110,7 +110,7 @@ export function DeltaTable({ result }: { result: ResultDelta }) {
       {result.target && (
         <div className="rounded-2xl border border-teal-500/25 bg-zinc-900/60 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <span className="flex items-center gap-2 text-sm font-bold text-zinc-100">
+            <span className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
               <Target className="h-4 w-4 text-teal-400" />
               Target role: {result.target.job_title}
             </span>
@@ -119,7 +119,7 @@ export function DeltaTable({ result }: { result: ResultDelta }) {
                 {result.target.before}%
               </span>
               <span className="text-zinc-600">→</span>
-              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
                 {result.target.after}%
               </span>
               <DeltaValue delta={result.target.delta} />
@@ -139,7 +139,7 @@ export function DeltaTable({ result }: { result: ResultDelta }) {
                   >
                     <span className="text-xs font-medium text-zinc-300">{entry.skill}</span>
                     <span className="flex items-center gap-1.5">
-                      <span className="text-xs font-bold text-zinc-100">{entry.score}%</span>
+                      <span className="text-xs font-semibold text-zinc-100">{entry.score}%</span>
                       <span className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${bandChip(entry.band)}`}>
                         {entry.band}
                       </span>
@@ -196,12 +196,12 @@ export function DeltaTable({ result }: { result: ResultDelta }) {
                 </td>
                 <td className="px-4 py-2.5">
                   {row.newly_eligible && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                       <Sparkles className="h-3 w-3" /> Newly eligible
                     </span>
                   )}
                   {row.lost && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-300">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-300">
                       <AlertTriangle className="h-3 w-3" /> Lost high band
                     </span>
                   )}

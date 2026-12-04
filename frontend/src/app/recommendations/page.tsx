@@ -27,7 +27,6 @@ import {
   RefreshCw,
   Route,
   SlidersHorizontal,
-  Sparkles,
   Target,
   ThumbsDown,
   TrendingUp,
@@ -123,13 +122,8 @@ export default function RecommendationsPage() {
   if (authLoading || (loading && !feed)) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-4">
-        <div className="relative">
-          <div className="h-16 w-16 rounded-full border-4 border-teal-500/20 border-t-teal-400 animate-spin" />
-          <Sparkles className="h-6 w-6 text-teal-400 absolute inset-0 m-auto animate-pulse" />
-        </div>
-        <p className="mt-4 text-sm text-zinc-400 font-medium">
-          Analyzing your skills & profile against open jobs...
-        </p>
+        <div className="h-6 w-6 rounded-full border-2 border-zinc-800 border-t-zinc-100 animate-spin" />
+        <p className="mt-4 text-sm text-zinc-400">Ranking open jobs against your profile…</p>
       </div>
     );
   }
@@ -141,21 +135,16 @@ export default function RecommendationsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-zinc-950 pb-20 text-zinc-100">
+    <div className="pb-8 text-zinc-100">
       {/* Top Hero Banner */}
-      <div className="relative overflow-hidden border-b border-zinc-800 bg-gradient-to-b from-teal-950/30 via-zinc-950 to-zinc-950 py-10 px-4 sm:px-6 lg:px-8">
-        <div className="absolute top-0 right-1/4 h-72 w-72 rounded-full bg-teal-500/5 blur-3xl" />
+      <div className="relative overflow-hidden border-b border-zinc-800 bg-zinc-950 px-4 pb-10 pt-12 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6 relative z-10">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-300 ring-1 ring-inset ring-teal-500/30 mb-3">
-              <Sparkles className="h-3.5 w-3.5 animate-pulse" />
-              Personalized For You
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-100">
-              AI Job Recommendations
-            </h1>
-            <p className="mt-2 text-zinc-400 max-w-2xl text-sm sm:text-base">
-              Personalized AI matches ranked by how closely each role aligns with your skills, experience, and preferences.
+            <p className="eyebrow">Your matches</p>
+            <h1 className="font-display mt-3 text-5xl text-zinc-100">Ranked for you</h1>
+            <p className="mt-2 max-w-2xl text-[15px] text-zinc-400">
+              Ordered by a ranker trained on real applications. Tiers are calibrated: a Top match is one people like
+              you apply to at least twice as often as an average job.
             </p>
           </div>
 
@@ -163,14 +152,14 @@ export default function RecommendationsPage() {
             <button
               onClick={handleRefresh}
               disabled={refreshing}
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/90 px-4 py-2.5 text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 transition-all shadow-sm"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-4 text-sm font-medium text-zinc-100 transition-colors hover:border-zinc-500"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin text-teal-400" : ""}`} />
               Refresh Matches
             </button>
             <Link
               href="/profile"
-              className="inline-flex items-center gap-2 rounded-xl bg-teal-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-teal-400 transition-all shadow-lg shadow-teal-500/20"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-zinc-100 px-4 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-300"
             >
               <UserCheck className="h-4 w-4" />
               Update Skills
@@ -194,7 +183,7 @@ export default function RecommendationsPage() {
                 </div>
                 <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-teal-500 to-cyan-400 transition-all duration-700"
+                    className="h-full bg-zinc-100 transition-all duration-700"
                     style={{ width: `${feed.profile_completeness_score}%` }}
                   />
                 </div>
@@ -293,7 +282,7 @@ export default function RecommendationsPage() {
               return (
                 <div
                   key={item.job.id}
-                  className={`group relative rounded-2xl border bg-zinc-900/50 p-6 transition-all duration-200 ${tier.ring} hover:bg-zinc-900/80 shadow-md`}
+                  className={`group relative rounded-2xl border bg-zinc-900 p-6 transition-[border-color,box-shadow] duration-200 ${tier.ring} hover:shadow-md`}
                 >
                   <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
                     {/* Left Column: Job Info */}
@@ -301,7 +290,7 @@ export default function RecommendationsPage() {
                       <div className="flex flex-wrap items-center gap-2 mb-2">
                         {/* Match Score Badge */}
                         <div
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${tier.badge}`}
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${tier.badge}`}
                           title={tier.hint}
                         >
                           <Zap className="h-3.5 w-3.5 fill-current" />
@@ -347,7 +336,7 @@ export default function RecommendationsPage() {
                           type="button"
                           onClick={() => setSelectedJob(item.job)}
                           title="View job details"
-                          className="text-left text-xl font-bold text-zinc-100 group-hover:text-teal-400 transition-colors inline-block"
+                          className="text-left text-xl font-semibold text-zinc-100 group-hover:text-teal-400 transition-colors inline-block"
                         >
                           {item.job.title}
                         </button>
@@ -362,7 +351,7 @@ export default function RecommendationsPage() {
                               ).catch(() => {});
                             }
                           }}
-                          className="text-xl font-bold text-zinc-100 group-hover:text-teal-400 transition-colors inline-block"
+                          className="text-xl font-semibold text-zinc-100 group-hover:text-teal-400 transition-colors inline-block"
                         >
                           {item.job.title}
                         </Link>

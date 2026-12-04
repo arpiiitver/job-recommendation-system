@@ -12,7 +12,6 @@ import {
   Briefcase,
   Building2,
   Calendar,
-  Compass,
   ExternalLink,
   MapPin,
   Search,
@@ -174,55 +173,49 @@ export default function JobsPage() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="border-b border-zinc-800/80 pb-6">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-400">
-          <Compass className="h-4 w-4" />
-          Job Board
-        </div>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
-          Search Open Positions
-        </h1>
-        <p className="mt-1 text-sm text-zinc-400">
-          Search open roles by title, skills, location, salary, or work type.
+      <div>
+        <p className="eyebrow">Job board</p>
+        <h1 className="font-display mt-3 text-5xl text-zinc-100">Open roles</h1>
+        <p className="mt-2 text-[15px] text-zinc-400">
+          Live listings from Adzuna and roles posted here, with your skill gap on each one.
         </p>
       </div>
 
-      {/* Phase 4 §17: Natural-language AI search */}
-      <div className="mt-6 rounded-2xl border border-teal-500/20 bg-gradient-to-br from-teal-950/40 via-zinc-900/40 to-zinc-900/40 p-5 shadow-xl">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-400">
-          <Sparkles className="h-3.5 w-3.5" />
-          AI Search
-        </div>
-        <form onSubmit={handleNlSubmit} className="mt-3 flex flex-col gap-3 sm:flex-row">
+      {/* Natural-language search */}
+      <div className="mt-8">
+        <form
+          onSubmit={handleNlSubmit}
+          className="flex items-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-900 p-2 pl-4 shadow-sm transition-colors focus-within:border-zinc-500"
+        >
+          <Sparkles className="h-4 w-4 shrink-0 text-zinc-500" />
           <input
             type="text"
             value={nlQ}
             onChange={(e) => setNlQ(e.target.value)}
-            placeholder='Describe what you want: "remote python jobs under 100000"'
-            className="flex-1 rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-teal-500 focus:outline-none"
+            placeholder="Describe the job you want, e.g. “remote Python roles in Bengaluru over 12 lakh”"
+            className="h-11 min-w-0 flex-1 bg-transparent text-[15px] text-zinc-100 placeholder-zinc-600 focus:outline-none focus-visible:shadow-none"
             aria-label="Natural language job search"
           />
           <button
             type="submit"
             disabled={nlLoading || !nlQ.trim()}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-teal-400 disabled:opacity-50"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-zinc-100 px-5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-300 disabled:opacity-40"
           >
-            <Sparkles className={`h-4 w-4 ${nlLoading ? "animate-pulse" : ""}`} />
-            {nlLoading ? "Searching…" : "AI Search"}
+            {nlLoading ? "Searching…" : "Search"}
           </button>
         </form>
-        {nlError && <p className="mt-2 text-xs text-rose-400">{nlError}</p>}
-        <p className="mt-2 text-[11px] text-zinc-500">
-          Describe what you are looking for in plain English (for example, &quot;remote Python roles under $100,000&quot;).
+        {nlError && <p className="mt-2 text-sm text-rose-400">{nlError}</p>}
+        <p className="mt-2 pl-1 text-xs text-zinc-500">
+          Plain English is turned into filters you can edit. Or use the filters below.
         </p>
       </div>
 
       {/* Filter & Search Bar */}
       <form
         onSubmit={handleSearchSubmit}
-        className="mt-6 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5 backdrop-blur shadow-xl space-y-4"
+        className="mt-6 space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900 p-5"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {/* Keyword Search Input */}
@@ -457,7 +450,7 @@ export default function JobsPage() {
       )}
 
       {/* Meta Bar */}
-      <div className="mt-6 flex items-center justify-between text-xs text-zinc-400">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-2 text-sm text-zinc-400">
         <span>
           Found <strong className="text-zinc-100">{total}</strong> position(s)
           {q && <span> for &quot;{q}&quot;</span>}
@@ -512,7 +505,7 @@ export default function JobsPage() {
             <Wrapper
               key={job.id}
               {...(wrapperProps as any)}
-              className={`group block w-full rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 text-left backdrop-blur hover:border-zinc-700 hover:bg-zinc-900/70 transition-all shadow-md ${live ? "cursor-pointer" : ""}`}
+              className={`group block w-full rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-left transition-[border-color,box-shadow] duration-200 hover:border-zinc-700 hover:shadow-md ${live ? "cursor-pointer" : ""}`}
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div>
@@ -544,14 +537,13 @@ export default function JobsPage() {
                     </span>
 
                     {job.relevance_score !== null && job.relevance_score !== undefined && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-teal-400/10 px-2 py-0.5 text-[11px] font-semibold text-teal-300 ring-1 ring-teal-400/30">
-                        <Sparkles className="h-2.5 w-2.5 text-teal-400" />
-                        {Math.min(100, Math.round(job.relevance_score))}% Match
+                      <span className="tabular rounded-full bg-zinc-100 px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-950">
+                        {Math.min(100, Math.round(job.relevance_score))}% match
                       </span>
                     )}
                   </div>
 
-                  <h2 className="mt-2 text-xl font-bold text-zinc-100 group-hover:text-teal-300 transition-colors">
+                  <h2 className="mt-2 text-xl font-semibold text-zinc-100 decoration-zinc-700 underline-offset-4 group-hover:underline">
                     {job.title}
                   </h2>
 
@@ -570,7 +562,7 @@ export default function JobsPage() {
 
                 <div className="sm:text-right shrink-0">
                   {job.salary_min || job.salary_max ? (
-                    <div className="text-base font-bold text-zinc-100 sm:text-right">
+                    <div className="tabular font-mono text-base font-medium text-zinc-100 sm:text-right">
                       {formatSalary(job.salary_min, job.salary_max, job.salary_currency, job.location)}
                     </div>
                   ) : (
@@ -608,7 +600,6 @@ export default function JobsPage() {
                       }}
                       className="inline-flex items-center gap-1 rounded bg-zinc-800/80 px-2 py-0.5 text-xs text-zinc-300 hover:bg-teal-500/20 hover:text-zinc-100 transition-colors"
                     >
-                      <Sparkles className="h-2.5 w-2.5 text-teal-400" />
                       {sk.skill_name}
                     </button>
                   ))}

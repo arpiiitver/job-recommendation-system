@@ -112,7 +112,7 @@ function JobCard({ card }: { card: CopilotJobCard }) {
         </span>
       )}
 
-      <h4 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-zinc-100">
+      <h4 className="mt-1.5 line-clamp-2 text-sm font-semibold leading-snug text-zinc-100">
         {card.title}
       </h4>
 
@@ -231,7 +231,7 @@ function GapCard({ card }: { card: CopilotGapCard }) {
           <p className="text-[10px] font-semibold uppercase tracking-wider text-teal-400">
             Skill gap
           </p>
-          <h4 className="mt-0.5 truncate text-sm font-bold text-zinc-100">{card.title}</h4>
+          <h4 className="mt-0.5 truncate text-sm font-semibold text-zinc-100">{card.title}</h4>
         </div>
         <div className="flex shrink-0 gap-3 text-right">
           {typeof card.match_score === "number" && (
@@ -340,7 +340,7 @@ function DirectionCard({ card }: { card: CopilotDirectionGapCard }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-teal-400">Target role</p>
-          <h4 className="mt-0.5 truncate text-sm font-bold text-zinc-100">{card.target}</h4>
+          <h4 className="mt-0.5 truncate text-sm font-semibold text-zinc-100">{card.target}</h4>
           <p className="text-[11px] text-zinc-500">
             {card.jobs_analyzed > 0 ? `Based on ${card.jobs_analyzed} real postings` : "No postings found yet"}
           </p>
@@ -449,7 +449,7 @@ function ResumeCard({ card }: { card: CopilotResumeCard }) {
           <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-teal-400">
             <FileText className="h-3.5 w-3.5" /> Resume tailoring
           </p>
-          <h4 className="mt-0.5 truncate text-sm font-bold text-zinc-100">{card.job_title}</h4>
+          <h4 className="mt-0.5 truncate text-sm font-semibold text-zinc-100">{card.job_title}</h4>
         </div>
         {atsScore !== null && (
           <div className="shrink-0 text-right">
@@ -486,7 +486,7 @@ function ResumeCard({ card }: { card: CopilotResumeCard }) {
                     <span className="mr-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                       {SUGGESTION_LABELS[key] ?? key.replace(/_/g, " ")}
                     </span>
-                    <span className={key === "rewrite" ? "text-teal-200" : undefined}>{text}</span>
+                    <span className={key === "rewrite" ? "text-teal-300" : undefined}>{text}</span>
                   </p>
                 );
               })}
