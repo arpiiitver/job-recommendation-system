@@ -110,7 +110,7 @@ export default function RegisterPage() {
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label htmlFor="first" className={authLabelClass}>First name</label>
-            <input id="first" type="text" autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="Aanya" className={authInputClass} />
+            <input id="first" type="text" autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="Rohan" className={authInputClass} />
           </div>
           <div>
             <label htmlFor="last" className={authLabelClass}>Last name</label>

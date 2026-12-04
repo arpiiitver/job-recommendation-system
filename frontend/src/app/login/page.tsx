@@ -10,7 +10,7 @@ import { AuthShell, authButtonClass, authInputClass, authLabelClass } from "@/co
 /** Accounts created by `python -m scripts.seed_demo`. */
 const DEMO_PASSWORD = "Password123!";
 const DEMO_ACCOUNTS = [
-  { label: "Job seeker", hint: "Aanya", email: "aanya.seeker@example.com" },
+  { label: "Job seeker", hint: "Rohan", email: "aanya.seeker@example.com" },
   { label: "Employer", hint: "TechNova", email: "recruiter@technova.io" },
   { label: "Admin", hint: "Console", email: "admin.qa@jobrec.io" },
 ];

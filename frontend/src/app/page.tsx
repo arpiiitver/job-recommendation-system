@@ -2,78 +2,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
-/* Content                                                             */
-/* ------------------------------------------------------------------ */
-
-const RESULTS = [
-  {
-    label: "Ranking quality",
-    metric: "NDCG@10",
-    value: "0.762",
-    baseline: "0.605",
-    baselineLabel: "hand-written scoring formula",
-    note: "DCN-v2 ranker, tested on later-week users it never saw in training.",
-  },
-  {
-    label: "Calibration error",
-    metric: "ECE",
-    value: "0.019",
-    baseline: "0.046",
-    baselineLabel: "raw model scores",
-    note: "So a “Top match” means something: 52% were applied to, vs 10% of “Possible”.",
-  },
-  {
-    label: "Skill relationships",
-    metric: "AUC",
-    value: "0.964",
-    baseline: "0.845",
-    baselineLabel: "popularity baseline",
-    note: "GraphSAGE over O*NET, predicting a hidden 20% of occupation → tool links.",
-  },
-  {
-    label: "Resume ↔ JD fit",
-    metric: "AUC",
-    value: "0.631",
-    baseline: "0.556",
-    baselineLabel: "off-the-shelf cross-encoder",
-    note: "Our fine-tuned reranker, evaluated on job descriptions it never saw.",
-  },
-];
-
-const PIPELINE = [
-  {
-    step: "01",
-    name: "Retrieve",
-    body: "A bi-encoder pulls a few hundred candidates from posted and live listings; a fine-tuned cross-encoder rereads the best of them against your resume.",
-  },
-  {
-    step: "02",
-    name: "Relate skills",
-    body: "A skill graph knows that PyTorch experience transfers to TensorFlow, and that Kubernetes usually comes after Docker.",
-  },
-  {
-    step: "03",
-    name: "Rank",
-    body: "A DCN-v2 model scores 31 features per job, trained on 9,751 real applications.",
-  },
-  {
-    step: "04",
-    name: "Calibrate",
-    body: "Scores become Top, Strong or Possible tiers that track how often people actually apply.",
-  },
-  {
-    step: "05",
-    name: "Explore",
-    body: "One slot in your feed is reserved for a role you might not have searched for, and it learns from what you open.",
-  },
-  {
-    step: "06",
-    name: "Plan",
-    body: "For any job, a planner–critic loop turns your missing skills into a step-by-step roadmap.",
-  },
-];
-
-/* ------------------------------------------------------------------ */
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -126,73 +54,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Results */}
-      <section className="border-b border-zinc-800 bg-zinc-900">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-            <div>
-              <p className="eyebrow">Evaluation</p>
-              <h2 className="font-display mt-4 text-4xl leading-tight text-zinc-100 sm:text-5xl">
-                Numbers, not adjectives.
-              </h2>
-            </div>
-            <p className="max-w-2xl self-end text-[15px] leading-relaxed text-zinc-400">
-              Every model in the pipeline is compared against a simple baseline on data it was not trained on. These
-              are the held-out results from the project&apos;s evaluation reports, not cherry-picked demos.
-            </p>
-          </div>
-
-          <div className="mt-14 grid grid-cols-1 border-t border-zinc-800 sm:grid-cols-2 lg:grid-cols-4">
-            {RESULTS.map((r, i) => (
-              <div
-                key={r.label}
-                className={`border-b border-zinc-800 py-8 sm:px-6 lg:border-b-0 ${
-                  i % 2 === 1 ? "sm:border-l" : ""
-                } ${i > 0 ? "lg:border-l" : ""} lg:first:pl-0`}
-              >
-                <p className="text-sm font-medium text-zinc-100">{r.label}</p>
-                <div className="mt-6 flex items-baseline gap-2">
-                  <span className="tabular font-mono text-[2.75rem] font-medium leading-none tracking-tight text-zinc-100">
-                    {r.value}
-                  </span>
-                  <span className="font-mono text-xs text-zinc-500">{r.metric}</span>
-                </div>
-                <p className="mt-3 text-sm text-zinc-500">
-                  vs <span className="tabular font-mono text-zinc-400">{r.baseline}</span> for the {r.baselineLabel}
-                </p>
-                <p className="mt-5 text-sm leading-relaxed text-zinc-400">{r.note}</p>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-10 text-xs leading-relaxed text-zinc-500">
-            Training data: CareerBuilder job applications (Kaggle, 2012) · O*NET 31.0, US Dept. of Labor (CC BY 4.0) ·
-            Resume–JD Fit (Hugging Face).
-          </p>
-        </div>
-      </section>
-
-      {/* Pipeline */}
+      {/* Copilot */}
       <section className="border-b border-zinc-800">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-          <p className="eyebrow">How it works</p>
-          <h2 className="font-display mt-4 max-w-2xl text-4xl leading-tight text-zinc-100 sm:text-5xl">
-            What happens before a job reaches the top of your feed.
-          </h2>
-
-          <ol className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {PIPELINE.map((p) => (
-              <li key={p.step} className="border-t border-zinc-100 pt-5">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-xs text-zinc-500">{p.step}</span>
-                  <h3 className="text-lg font-semibold text-zinc-100">{p.name}</h3>
-                </div>
-                <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">{p.body}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-16 flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <p className="font-medium text-zinc-100">Prefer to ask in plain English?</p>
               <p className="mt-1 text-[15px] text-zinc-400">
